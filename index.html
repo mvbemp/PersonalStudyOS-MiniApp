@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head><!-- Mini App uchun <head> qo'shimchasi (scripts/deploy-miniapp.sh qo'shadi).
+     1) Eski telefonlar (iOS < 16, eski Android WebView) uchun polyfill'lar — ular bo'lmasa
+        navigatsiya (expo-router: findLast) va animatsiyalar (structuredClone) ilovani yiqitadi.
+     2) Telegram WebApp skripti va darhol ready/expand (qolgani ilova ichida: src/lib/telegram.ts). -->
+<script>
+(function () {
+  var A = Array.prototype;
+  function d(o, n, f) { if (!o[n]) Object.defineProperty(o, n, { value: f, writable: true, configurable: true }); }
+  function at(i) { i = Math.trunc(i) || 0; if (i < 0) i += this.length; return this[i]; }
+  d(A, 'at', at);
+  d(String.prototype, 'at', at);
+  d(A, 'findLast', function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return this[i]; });
+  d(A, 'findLastIndex', function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return i; return -1; });
+  d(A, 'toSorted', function (f) { return A.slice.call(this).sort(f); });
+  d(A, 'toReversed', function () { return A.slice.call(this).reverse(); });
+  d(A, 'toSpliced', function () { var c = A.slice.call(this); A.splice.apply(c, arguments); return c; });
+  d(A, 'with', function (i, v) { var c = A.slice.call(this); if (i < 0) i += c.length; c[i] = v; return c; });
+  d(Object, 'hasOwn', function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); });
+  if (typeof window.structuredClone !== 'function') {
+    window.structuredClone = function (v) { return v === undefined ? v : JSON.parse(JSON.stringify(v)); };
+  }
+})();
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>try { var w = window.Telegram && Telegram.WebApp; if (w) { w.ready(); w.expand(); } } catch (e) {}</script>
+
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Personal Study OS</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/PersonalStudyOS-MiniApp/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/PersonalStudyOS-MiniApp/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/PersonalStudyOS-MiniApp/_expo/static/js/web/__common-83af347a6f92dcff63bf85e4e76439bb.js" defer></script><script src="/PersonalStudyOS-MiniApp/_expo/static/js/web/entry-1a727d52aaea7a72fa9f1504320ba20f.js" defer></script>
+</body>
+</html>
